@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Das Große SQL Abenteuer</title>
+  <link rel="stylesheet" href="quiz.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <canvas id="stars"></canvas>
+  <div class="fog"></div>
+  <div class="vignette"></div>
+
+  <!-- Floating runes -->
+  <div class="rune-field" id="runeField"></div>
+
+  <div id="app">
+
+    <!-- ═══ INTRO SCREEN ═══ -->
+    <div id="screen-intro" class="screen active">
+      <div class="grimoire-cover">
+        <div class="cover-ornament top">✦ ── ── ── ── ── ── ── ── ── ── ✦</div>
+        <div class="cover-sigil">⚗</div>
+        <h1 class="cover-title">Das Große<br>SQL Abenteuer</h1>
+        <div class="cover-sub">Codex der Datenbankmagie</div>
+        <div class="cover-ornament mid">❦</div>
+        <div class="cover-intro-text" id="introTypeEl"></div>
+        <div id="introBtns" style="display:none" class="cover-btns">
+          <button class="spell-btn" id="btnStart">
+            <span class="sb-rune">᛭</span> Das Abenteuer beginnen <span class="sb-rune">᛭</span>
+          </button>
+        </div>
+        <div class="cover-ornament bot">✦ ── ── ── ── ── ── ── ── ── ── ✦</div>
+      </div>
+    </div>
+
+    <!-- ═══ QUIZ SCREEN ═══ -->
+    <div id="screen-quiz" class="screen">
+      <div class="scroll-hud">
+        <div class="hud-rune">᛫</div>
+        <div class="hud-info">
+          <span class="hud-label">Kapitel</span>
+          <span class="hud-val" id="hudChapter">I</span>
+        </div>
+        <div class="hud-title">⚜ SQL CODEX ⚜</div>
+        <div class="hud-info right">
+          <span class="hud-label">Weisheit</span>
+          <span class="hud-val gold" id="hudWisdom">—</span>
+        </div>
+        <div class="hud-rune">᛫</div>
+      </div>
+      <div class="parchment-progress">
+        <div class="pp-fill" id="ppFill"></div>
+        <div class="pp-flame" id="ppFlame">🔥</div>
+      </div>
+
+      <div class="scroll-body">
+        <!-- Question parchment -->
+        <div class="parchment q-parchment">
+          <div class="parch-top-rule"></div>
+          <div class="q-meta">
+            <span class="q-scroll-num" id="qScrollNum">Spruch I</span>
+            <span class="q-realm" id="qRealm">REICH DER DATEN</span>
+          </div>
+          <div class="q-text" id="qText"></div>
+          <pre class="q-codex" id="qCodex" style="display:none"></pre>
+          <div class="parch-bot-rule"></div>
+        </div>
+
+        <!-- Answer scrolls -->
+        <div id="answersWrap" class="answers-wrap"></div>
+
+        <!-- Oracle feedback -->
+        <div id="oracleFeedback" class="oracle-feedback" style="display:none">
+          <div class="oracle-icon" id="oracleIcon"></div>
+          <div class="oracle-text" id="oracleText"></div>
+        </div>
+
+        <div class="next-row">
+          <button id="btnNext" class="spell-btn" style="display:none">
+            Weiter ins Abenteuer <span class="sb-rune">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ RESULT SCREEN ═══ -->
+    <div id="screen-result" class="screen">
+      <div class="grimoire-cover result-cover">
+        <div class="cover-ornament top">✦ ── ── ── ── ── ── ── ── ── ── ✦</div>
+        <div class="cover-sigil" id="resSigil">⚗</div>
+        <div class="res-title" id="resTitle"></div>
+        <div class="cover-ornament mid">❦</div>
+        <div class="res-pct" id="resPct"></div>
+        <div class="res-detail" id="resDetail"></div>
+
+        <div id="spellbox" class="spellbox" style="display:none">
+          <div class="spellbox-header">✧ Das magische Passwort ✧</div>
+          <div class="spellbox-runes" id="spellboxVal"></div>
+          <button class="spell-btn sm" onclick="copySpell()">⎘ Kopieren</button>
+        </div>
+
+        <button class="spell-btn" onclick="restart()" style="margin-top:24px">
+          <span class="sb-rune">↺</span> Neues Abenteuer
+        </button>
+        <div class="cover-ornament bot">✦ ── ── ── ── ── ── ── ── ── ── ✦</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
